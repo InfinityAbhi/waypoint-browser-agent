@@ -6,8 +6,11 @@ browser connection are separate operations, leaving DNS-rebinding/time-of-check 
 Browser-internal protocols and browser-engine vulnerabilities also require infrastructure
 controls. The container definition is supplied but was not built locally; Docker was absent.
 
-Allow only the origins needed for a task. The policy applies to subresources and redirects,
-not just model-selected navigations. Only GET/HEAD requests are allowed. Note that a poorly
+Allow only the origins needed for a task. The policy applies to subresources,
+not just model-selected navigations. Every intercepted request uses `route.fetch(max_redirects=0)`.
+A redirect response is aborted rather than passed to Chromium, because route callbacks
+are not a reliable guard for every hop of a redirect chain. All HTTP redirects, including
+same-origin redirects, are currently disabled. Use canonical URLs. Only GET/HEAD requests are allowed. Note that a poorly
 designed site can mutate server state on GET; use trusted read-only sites. Page JavaScript
 still runs, even though the agent never evaluates model-written code. WebSockets and
 service workers are blocked. No authenticated browser profile is reused.

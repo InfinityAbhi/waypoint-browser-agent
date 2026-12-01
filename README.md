@@ -99,7 +99,8 @@ Arbitrary `onclick` handlers, POST forms, payments, account changes and file upl
 outside the action space. The agent does not execute model-written JavaScript or selectors.
 Element IDs are local to the latest page; the generation schema restricts IDs to that observation.
 
-The network policy checks exact origins, HTTP methods, DNS/IP addresses and redirects.
+The network policy checks exact origins, HTTP methods and DNS/IP addresses. HTTP redirects
+are rejected before Chromium can follow them; provide canonical destination URLs.
 Private and metadata endpoints are blocked. Loopback is enabled only by the controlled
 demo/test runner. Service workers, WebSockets and downloads are disabled. Application checks
 are not a complete network sandbox: use infrastructure egress controls for untrusted sites.

@@ -60,3 +60,4 @@ class RunResult(StrictModel):
     final_url: str
     evidence: list[str]
     trace: list[dict]
+    blocked_requests: list[dict] = Field(default_factory=list)

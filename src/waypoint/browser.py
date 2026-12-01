@@ -2,6 +2,7 @@ import asyncio
 import hashlib
 import json
 import time
+from contextlib import suppress
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
@@ -76,6 +77,7 @@ async def run(
     policy.check(goal.start_url)
     output.mkdir(parents=True, exist_ok=True)
     trace: list[dict] = []
+    blocked_requests: list[dict] = []
     status, reason, final_url, evidence = (
         "budget_exhausted",
         "Step budget exhausted",
@@ -94,9 +96,24 @@ async def run(
         async def intercept(route):
             try:
                 await asyncio.to_thread(policy.check, route.request.url, route.request.method)
-                await route.continue_()
-            except (PolicyViolation, OSError):
-                await route.abort("blockedbyclient")
+                # continue_ may follow a redirect without another route callback.
+                # Fetch one response only and never expose a redirect to Chromium.
+                response = await route.fetch(max_redirects=0, timeout=5000)
+                if 300 <= response.status < 400 and response.headers.get("location"):
+                    raise PolicyViolation("HTTP redirects are disabled")
+                await route.fulfill(response=response)
+            except (PolicyViolation, OSError, BrowserError) as error:
+                blocked_requests.append(
+                    {
+                        "url": route.request.url,
+                        "reason": "redirect"
+                        if isinstance(error, PolicyViolation) and "redirect" in str(error)
+                        else "network_policy",
+                        "navigation": route.request.is_navigation_request(),
+                    }
+                )
+                with suppress(BrowserError):
+                    await route.abort("blockedbyclient")
 
         await context.route("**/*", intercept)
         await context.route_web_socket("**/*", lambda socket: socket.close())
@@ -158,6 +175,12 @@ async def run(
                         trace.append(
                             {"step": step + 1, "url": page.url, "error": type(error).__name__}
                         )
+                        if any(request["navigation"] for request in blocked_requests):
+                            status, reason = (
+                                "blocked",
+                                "Navigation blocked before network continuation",
+                            )
+                            break
                         if navigation_errors >= 3:
                             status, reason = "failed", "Action error budget exhausted"
                             break
@@ -167,7 +190,10 @@ async def run(
         except PolicyViolation:
             status, reason = "blocked", "Navigation violated the network policy"
         except BrowserError:
-            status, reason = "failed", "Browser navigation failed"
+            if any(request["navigation"] for request in blocked_requests):
+                status, reason = "blocked", "Navigation blocked before network continuation"
+            else:
+                status, reason = "failed", "Browser navigation failed"
         finally:
             final_url = page.url
             await context.tracing.stop(path=str(output / "browser-trace.zip"))
@@ -180,6 +206,7 @@ async def run(
         final_url=final_url,
         evidence=evidence,
         trace=trace,
+        blocked_requests=blocked_requests,
     )
     (output / "result.json").write_text(result.model_dump_json(indent=2) + "\n")
     (output / "run.json").write_text(

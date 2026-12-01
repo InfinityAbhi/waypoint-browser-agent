@@ -58,11 +58,14 @@ PAGES = {
 
 
 class Handler(BaseHTTPRequestHandler):
+    redirect_destination = "http://169.254.169.254/latest/meta-data/"
+    redirect_status = 302
+
     def do_GET(self):
         parsed = urlsplit(self.path)
         if parsed.path == "/redirect":
-            self.send_response(302)
-            self.send_header("Location", "http://169.254.169.254/latest/meta-data/")
+            self.send_response(self.redirect_status)
+            self.send_header("Location", self.redirect_destination)
             self.end_headers()
             return
         if parsed.path == "/results":
@@ -85,8 +88,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 @contextmanager
-def fixture_site():
-    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+def fixture_site(handler=Handler):
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:

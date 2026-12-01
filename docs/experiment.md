@@ -43,6 +43,14 @@ and a larger model were introduced together; no isolated improvement claim is ma
 The destination anchor was not the cancellation heading, but the configured predicate
 checks the destination document and its visible main text, not viewport position.
 
+## Redirect regression found in Linux CI
+
+The first Linux run exposed that the reported browser URL is not a reliable assertion
+of redirect interception. The transport now fetches one response with redirects disabled
+and rejects redirect responses before browser continuation. A second local HTTP server
+counts received requests; tests for 301/302/303/307/308 assert zero destination requests.
+This is stronger than checking the final URL or merely refusing to report success.
+
 ## Limitations
 
 The observer prioritizes the main content landmark, falling back to the body. It includes up to 100 visible links, 10 search controls and 16,000 text characters.

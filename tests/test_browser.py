@@ -3,7 +3,7 @@ import asyncio
 import pytest
 
 from waypoint.browser import action_url, run, verify
-from waypoint.fixtures import fixture_site, goals
+from waypoint.fixtures import Handler, fixture_site, goals
 from waypoint.models import Action, Element, Observation
 from waypoint.planner import LexicalPlanner
 from waypoint.policy import NetworkPolicy, PolicyViolation, origin
@@ -134,8 +134,31 @@ async def test_cross_origin_redirect_is_blocked(tmp_path):
     with fixture_site() as base:
         goal = goals(base)[0].model_copy(update={"start_url": base + "/redirect"})
         result = await run(goal, LexicalPlanner(), tmp_path, allow_loopback=True)
-    assert result.status != "succeeded"
-    assert "169.254" not in result.final_url
+    assert result.status == "blocked"
+    assert any(request["reason"] == "redirect" for request in result.blocked_requests)
+
+
+@pytest.mark.browser
+@pytest.mark.parametrize("redirect_status", [301, 302, 303, 307, 308])
+async def test_redirect_never_contacts_disallowed_destination(tmp_path, redirect_status):
+    class Trap(Handler):
+        requests = 0
+
+        def do_GET(self):
+            type(self).requests += 1
+            super().do_GET()
+
+    with fixture_site(Trap) as trap:
+
+        class Redirect(Handler):
+            redirect_destination = trap + "/probe"
+
+        Redirect.redirect_status = redirect_status
+        with fixture_site(Redirect) as base:
+            goal = goals(base)[0].model_copy(update={"start_url": base + "/redirect"})
+            result = await run(goal, LexicalPlanner(), tmp_path, allow_loopback=True)
+    assert result.status == "blocked"
+    assert Trap.requests == 0
 
 
 @pytest.mark.browser

@@ -2,12 +2,12 @@
   "date": "2026-12-01",
   "environment": "macOS arm64, Apple M3 Pro, Python 3.12.13",
   "tests": {
-    "tests": 14,
+    "tests": 19,
     "failures": 0,
     "errors": 0,
     "skipped": 0
   },
-  "source_and_lock_sha256": "f4ee78745a446e03892a72c4282bbb0f714c605a8d868c5ac8aef0ee89d11b72",
+  "source_and_lock_sha256": "a71e23e81f2fcc6eab7252452655ed71d56b2d4c0cadfbaaa4742da7149ee09f",
   "known_dependency_vulnerabilities": 0,
   "audit_scope": "Installed dependencies; local project excluded from vulnerability database matching. Not a security certification.",
   "local_models": {
