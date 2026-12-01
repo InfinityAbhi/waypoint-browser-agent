@@ -1,0 +1,28 @@
+{
+  "status": "succeeded",
+  "reason": "URL and required visible evidence verified",
+  "steps": 1,
+  "final_url": "https://docs.python.org/3/library/asyncio-task.html#coroutine",
+  "evidence": [
+    "Task Cancellation",
+    "CancelledError"
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "url": "https://docs.python.org/3/library/asyncio.html",
+      "title": "asyncio \u2014 Asynchronous I/O \u2014 Python 3.15.2 documentation",
+      "elapsed_seconds": 12.894656999967992,
+      "action": {
+        "kind": "click",
+        "element_id": 1,
+        "value": "A conceptual overview of asyncio",
+        "reason": "Explanation of the fundamentals of asyncio."
+      },
+      "outcome": "navigated"
+    }
+  ],
+  "model": "llama3:latest",
+  "environment": "public Python documentation",
+  "measurement_date": "2026-12-01"
+}

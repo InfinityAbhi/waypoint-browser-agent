@@ -1,0 +1,22 @@
+{
+  "status": "failed",
+  "reason": "Planner stopped without verified goal evidence",
+  "steps": 1,
+  "final_url": "https://docs.python.org/3/library/asyncio.html",
+  "evidence": [],
+  "trace": [
+    {
+      "step": 1,
+      "url": "https://docs.python.org/3/library/asyncio.html",
+      "title": "asyncio \u2014 Asynchronous I/O \u2014 Python 3.15.2 documentation",
+      "elapsed_seconds": 9.619692874955945,
+      "action": {
+        "kind": "finish",
+        "element_id": 8,
+        "value": "asyncio \u2014 Asynchronous I/O",
+        "reason": "The requested subject is found in the link label."
+      }
+    }
+  ],
+  "model": "llama3.2:latest"
+}

@@ -1,0 +1,201 @@
+{
+  "planner": "lexical",
+  "environment": "controlled local fixture",
+  "successes": 5,
+  "tasks": 5,
+  "results": [
+    {
+      "task": "Find the support returns policy and required receipt",
+      "status": "succeeded",
+      "reason": "URL and required visible evidence verified",
+      "steps": 2,
+      "final_url": "http://127.0.0.1:50255/policies/returns",
+      "evidence": [
+        "30 days",
+        "receipt"
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "url": "http://127.0.0.1:50255/",
+          "title": "Northstar Service Desk",
+          "elapsed_seconds": 2.964795249979943,
+          "action": {
+            "kind": "click",
+            "element_id": 1,
+            "value": "",
+            "reason": "Highest lexical overlap among unvisited links"
+          },
+          "outcome": "navigated"
+        },
+        {
+          "step": 2,
+          "url": "http://127.0.0.1:50255/support",
+          "title": "Support",
+          "elapsed_seconds": 2.9782509580254555,
+          "action": {
+            "kind": "click",
+            "element_id": 0,
+            "value": "",
+            "reason": "Highest lexical overlap among unvisited links"
+          },
+          "outcome": "navigated"
+        }
+      ]
+    },
+    {
+      "task": "Find support shipping delivery time",
+      "status": "succeeded",
+      "reason": "URL and required visible evidence verified",
+      "steps": 2,
+      "final_url": "http://127.0.0.1:50255/policies/shipping",
+      "evidence": [
+        "3 to 5 business days"
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "url": "http://127.0.0.1:50255/",
+          "title": "Northstar Service Desk",
+          "elapsed_seconds": 0.40001458302140236,
+          "action": {
+            "kind": "click",
+            "element_id": 1,
+            "value": "",
+            "reason": "Highest lexical overlap among unvisited links"
+          },
+          "outcome": "navigated"
+        },
+        {
+          "step": 2,
+          "url": "http://127.0.0.1:50255/support",
+          "title": "Support",
+          "elapsed_seconds": 0.41524554206989706,
+          "action": {
+            "kind": "click",
+            "element_id": 1,
+            "value": "",
+            "reason": "Highest lexical overlap among unvisited links"
+          },
+          "outcome": "navigated"
+        }
+      ]
+    },
+    {
+      "task": "Find support API service limits",
+      "status": "succeeded",
+      "reason": "URL and required visible evidence verified",
+      "steps": 2,
+      "final_url": "http://127.0.0.1:50255/services/limits",
+      "evidence": [
+        "120 requests per minute",
+        "HTTP 429"
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "url": "http://127.0.0.1:50255/",
+          "title": "Northstar Service Desk",
+          "elapsed_seconds": 0.39409545797389,
+          "action": {
+            "kind": "click",
+            "element_id": 1,
+            "value": "",
+            "reason": "Highest lexical overlap among unvisited links"
+          },
+          "outcome": "navigated"
+        },
+        {
+          "step": 2,
+          "url": "http://127.0.0.1:50255/support",
+          "title": "Support",
+          "elapsed_seconds": 0.407382957986556,
+          "action": {
+            "kind": "click",
+            "element_id": 2,
+            "value": "",
+            "reason": "Highest lexical overlap among unvisited links"
+          },
+          "outcome": "navigated"
+        }
+      ]
+    },
+    {
+      "task": "Find catalog Atlas workstation memory and warranty",
+      "status": "succeeded",
+      "reason": "URL and required visible evidence verified",
+      "steps": 2,
+      "final_url": "http://127.0.0.1:50255/products/atlas",
+      "evidence": [
+        "64 GB",
+        "3 years"
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "url": "http://127.0.0.1:50255/",
+          "title": "Northstar Service Desk",
+          "elapsed_seconds": 0.3876481669722125,
+          "action": {
+            "kind": "click",
+            "element_id": 2,
+            "value": "",
+            "reason": "Highest lexical overlap among unvisited links"
+          },
+          "outcome": "navigated"
+        },
+        {
+          "step": 2,
+          "url": "http://127.0.0.1:50255/catalog",
+          "title": "Catalog",
+          "elapsed_seconds": 0.3996016669552773,
+          "action": {
+            "kind": "click",
+            "element_id": 0,
+            "value": "",
+            "reason": "Highest lexical overlap among unvisited links"
+          },
+          "outcome": "navigated"
+        }
+      ]
+    },
+    {
+      "task": "Find catalog Cedar notebook weight",
+      "status": "succeeded",
+      "reason": "URL and required visible evidence verified",
+      "steps": 2,
+      "final_url": "http://127.0.0.1:50255/products/cedar",
+      "evidence": [
+        "1.3 kg"
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "url": "http://127.0.0.1:50255/",
+          "title": "Northstar Service Desk",
+          "elapsed_seconds": 0.4333423339994624,
+          "action": {
+            "kind": "click",
+            "element_id": 2,
+            "value": "",
+            "reason": "Highest lexical overlap among unvisited links"
+          },
+          "outcome": "navigated"
+        },
+        {
+          "step": 2,
+          "url": "http://127.0.0.1:50255/catalog",
+          "title": "Catalog",
+          "elapsed_seconds": 0.44644195900764316,
+          "action": {
+            "kind": "click",
+            "element_id": 1,
+            "value": "",
+            "reason": "Highest lexical overlap among unvisited links"
+          },
+          "outcome": "navigated"
+        }
+      ]
+    }
+  ]
+}

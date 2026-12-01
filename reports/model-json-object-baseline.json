@@ -1,0 +1,174 @@
+{
+  "planner": "model",
+  "environment": "controlled local fixture",
+  "successes": 0,
+  "tasks": 5,
+  "results": [
+    {
+      "task": "Find the support returns policy and required receipt",
+      "status": "failed",
+      "reason": "Repeated page state detected",
+      "steps": 3,
+      "final_url": "http://127.0.0.1:50336/support",
+      "evidence": [],
+      "trace": [
+        {
+          "step": 1,
+          "url": "http://127.0.0.1:50336/",
+          "title": "Northstar Service Desk",
+          "elapsed_seconds": 4.9353527090279385,
+          "action": {
+            "kind": "click",
+            "element_id": 1,
+            "value": "http://127.0.0.1:50336/support",
+            "reason": ""
+          },
+          "outcome": "navigated"
+        },
+        {
+          "step": 2,
+          "url": "http://127.0.0.1:50336/support",
+          "error": "ValidationError"
+        },
+        {
+          "step": 3,
+          "url": "http://127.0.0.1:50336/support",
+          "error": "ValidationError"
+        }
+      ]
+    },
+    {
+      "task": "Find support shipping delivery time",
+      "status": "failed",
+      "reason": "Repeated page state detected",
+      "steps": 3,
+      "final_url": "http://127.0.0.1:50336/support",
+      "evidence": [],
+      "trace": [
+        {
+          "step": 1,
+          "url": "http://127.0.0.1:50336/",
+          "title": "Northstar Service Desk",
+          "elapsed_seconds": 1.836330167017877,
+          "action": {
+            "kind": "click",
+            "element_id": 1,
+            "value": "Support policies and service limits",
+            "reason": ""
+          },
+          "outcome": "navigated"
+        },
+        {
+          "step": 2,
+          "url": "http://127.0.0.1:50336/support",
+          "error": "ValidationError"
+        },
+        {
+          "step": 3,
+          "url": "http://127.0.0.1:50336/support",
+          "error": "ValidationError"
+        }
+      ]
+    },
+    {
+      "task": "Find support API service limits",
+      "status": "failed",
+      "reason": "Repeated page state detected",
+      "steps": 3,
+      "final_url": "http://127.0.0.1:50336/support",
+      "evidence": [],
+      "trace": [
+        {
+          "step": 1,
+          "url": "http://127.0.0.1:50336/",
+          "title": "Northstar Service Desk",
+          "elapsed_seconds": 1.809716625022702,
+          "action": {
+            "kind": "click",
+            "element_id": 1,
+            "value": "Support policies and service limits",
+            "reason": ""
+          },
+          "outcome": "navigated"
+        },
+        {
+          "step": 2,
+          "url": "http://127.0.0.1:50336/support",
+          "error": "ValidationError"
+        },
+        {
+          "step": 3,
+          "url": "http://127.0.0.1:50336/support",
+          "error": "ValidationError"
+        }
+      ]
+    },
+    {
+      "task": "Find catalog Atlas workstation memory and warranty",
+      "status": "failed",
+      "reason": "Repeated page state detected",
+      "steps": 3,
+      "final_url": "http://127.0.0.1:50336/catalog",
+      "evidence": [],
+      "trace": [
+        {
+          "step": 1,
+          "url": "http://127.0.0.1:50336/",
+          "title": "Northstar Service Desk",
+          "elapsed_seconds": 1.8503720419248566,
+          "action": {
+            "kind": "click",
+            "element_id": 2,
+            "value": "Product catalog",
+            "reason": ""
+          },
+          "outcome": "navigated"
+        },
+        {
+          "step": 2,
+          "url": "http://127.0.0.1:50336/catalog",
+          "error": "ValidationError"
+        },
+        {
+          "step": 3,
+          "url": "http://127.0.0.1:50336/catalog",
+          "error": "ValidationError"
+        }
+      ]
+    },
+    {
+      "task": "Find catalog Cedar notebook weight",
+      "status": "failed",
+      "reason": "Repeated page state detected",
+      "steps": 3,
+      "final_url": "http://127.0.0.1:50336/catalog",
+      "evidence": [],
+      "trace": [
+        {
+          "step": 1,
+          "url": "http://127.0.0.1:50336/",
+          "title": "Northstar Service Desk",
+          "elapsed_seconds": 6.200811457936652,
+          "action": {
+            "kind": "click",
+            "element_id": 2,
+            "value": "Product catalog",
+            "reason": ""
+          },
+          "outcome": "navigated"
+        },
+        {
+          "step": 2,
+          "url": "http://127.0.0.1:50336/catalog",
+          "error": "ValidationError"
+        },
+        {
+          "step": 3,
+          "url": "http://127.0.0.1:50336/catalog",
+          "error": "ValidationError"
+        }
+      ]
+    }
+  ],
+  "model": "llama3.2:latest"
+}

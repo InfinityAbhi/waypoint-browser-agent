@@ -1,0 +1,9 @@
+{
+  "instruction": "Find the Python asyncio documentation that explains task cancellation and CancelledError.",
+  "start_url": "https://docs.python.org/3/library/asyncio.html",
+  "allowed_origins": ["https://docs.python.org"],
+  "success_path": "/3/library/asyncio-task.html",
+  "required_text": ["Task Cancellation", "CancelledError"],
+  "max_steps": 10,
+  "deadline_seconds": 120
+}
